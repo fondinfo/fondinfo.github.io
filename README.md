@@ -9,6 +9,7 @@
 ## Codice presente nel testo
 
 - [▶️ Playground nel browser](https://fondinfo.github.io/play), con esempi
+- [⚡ Simulatore Pulce-16](https://fondinfo.github.io/pulce)
 - [g2d](g2d)
 - [Database](https://fondinfo.github.io/database){:target="_blank"}
 - [Web](web){:target="_blank"}
