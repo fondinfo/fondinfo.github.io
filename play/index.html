@@ -90,7 +90,11 @@
     <div id="stdterm"></div>
 
     <script>
-      const PROJECT_URL = "https://raw.githubusercontent.com/fondinfo/fondinfo.github.io/master/play/fondinfo.b64";
+      const PROJECT_URLS = [
+        "/fondinfo/fondinfo.b64",
+        "fondinfo.b64",
+        "https://fondinfo.github.io/fondinfo/fondinfo.b64"
+      ];
       let current_file = "";
       let editor = null;
       let terminal = null;
@@ -482,8 +486,14 @@
           pyodide.FS.mkdir("/fondinfo");
           pyodide.FS.mount(pyodide.FS.filesystems.IDBFS, { root: "." }, "/fondinfo");
           create_console();
-          const response = await fetch(PROJECT_URL);
-          if (!response.ok) throw new Error(`Cannot download ${PROJECT_URL} (HTTP ${response.status})`);
+          let response = null;
+          for (const url of PROJECT_URLS) {
+            try {
+              const r = await fetch(url);
+              if (r.ok) { response = r; break; }
+            } catch (e) { /* try next fallback */ }
+          }
+          if (!response) throw new Error("Cannot download fondinfo.b64");
           const bytes = Uint8Array.from(atob(await response.text()), m => m.codePointAt(0));
           pyodide.FS.writeFile("/fondinfo.zip", bytes);
           await new Promise(resolve => pyodide.FS.syncfs(true, err => {
