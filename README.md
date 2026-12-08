@@ -14,6 +14,7 @@
 - [Database](https://fondinfo.github.io/database){:target="_blank"}
 - [Web](web){:target="_blank"}
 - [Data analysis](https://fondinfo.github.io/dataanalysis){:target="_blank"}
+- [Esempi in C](https://fondinfo.github.io/fondc){:target="_blank"}
 - [Soluzioni esercizi](soluzioni)
 - [Esempi di progetti](https://fondinfo.github.io/slides/progetti.html)
 
