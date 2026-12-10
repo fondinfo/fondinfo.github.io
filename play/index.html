@@ -21,60 +21,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.48.1/css/jquery.terminal.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css" />
 
-    <style>
-      .terminal {
-        --size: 1.5;
-        --color: rgba(0, 0, 0, 1);
-        --background: rgba(225, 240, 255, 0.5);
-        margin: auto auto 0 5px;
-        border: 1px solid silver;
-        width: 95%;
-      }
-      .noblink {
-        --animation: terminal-none;
-      }
-      #loading {
-        display: inline-block;
-        width: 50px;
-        height: 50px;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        border: 3px solid rgba(172, 237, 255, 0.75);
-        border-radius: 50%;
-        border-top-color: #fff;
-        animation: spin 1s ease-in-out infinite;
-        -webkit-animation: spin 1s ease-in-out infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-          -webkit-transform: rotate(360deg);
-        }
-      }
-      @-webkit-keyframes spin {
-        to {
-          -webkit-transform: rotate(360deg);
-        }
-      }
-
-    .CodeMirror {
-      width: 95%;
-      height: 330px;
-      background-color: rgba(255, 240, 225, 0.5);
-      border: 1px solid silver;
-      margin: auto auto 5px 5px;
-      padding: 0;
-      font-size: 20px;
-      resize: vertical;
-    }
-    </style>
+    <link rel="stylesheet" href="app.css" />
   </head>
 
-  <body style="font-family: Arial, sans-serif">
-    <h1 style="font-size: 24px; font-weight: normal; margin: 8px; vertical-align: middle;">
-    <img src="/images/dev/python-logo.svg" alt="" style="float: left; height: 36px; width: auto; margin: 0 8px;">
-    <a href="https://fondinfo.github.io/" style="vertical-align: middle; color: white; text-shadow: 0px 0px 4px black; text-decoration: none;">Fondinfo Playground</a>
+  <body>
+    <h1>
+    <img src="/images/dev/python-logo.svg" alt="">
+    <a href="https://fondinfo.github.io/">Fondinfo Playground</a>
     <input type="button" id="run_button" value="▶️ RUN&nbsp;" onclick="call_script()" />
     <input type="button" id="clear_button" value="⏹️ STOP" onclick="stop_execution()" style="display:none"/>
     <select id="file_list" aria-label="File" onfocus="update_file_list()" name="file_list" onchange="load_file(this.value)"></select>
