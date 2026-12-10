@@ -6,15 +6,16 @@ const PYODIDE_URL = new URL(
 ).href;
 const PROJECT_URLS = (
   _cfg.projectUrls || [
-    "/fondpy/fondinfo.b64",
-    "fondinfo.b64",
-    "https://fondinfo.github.io/fondpy/fondinfo.b64"
+    "/fondpy/fondinfo.zip",
+    "fondinfo.zip",
+    "https://fondinfo.github.io/fondpy/fondinfo.zip"
   ]
 ).map(u => new URL(u, location.href).href);
 const G2D_WORKER_URL = new URL(_cfg.g2dWorkerUrl || "g2d_worker.py", location.href).href;
 
 let current_file = "";
 let editor = null;
+let errorLineHandle = null;
 let terminal = null;
 let bannerText = "";
 let timer = null;  // debounce file save
@@ -69,12 +70,30 @@ function update_run_stop() {
   document.getElementById("clear_button").style.display = active ? "inline" : "none";
 }
 
+function clearErrorLine() {
+  if (editor && errorLineHandle !== null) {
+    editor.removeLineClass(errorLineHandle, "background", "error-line");
+    errorLineHandle = null;
+  }
+}
+
+function markErrorLine(lineNo) {
+  if (!editor || !lineNo || lineNo < 1) return;
+  clearErrorLine();
+  const idx = lineNo - 1;
+  if (idx < editor.lineCount()) {
+    errorLineHandle = editor.addLineClass(idx, "background", "error-line");
+    editor.scrollIntoView({ line: idx, ch: 0 }, 80);
+  }
+}
+
 try {
   editor = CodeMirror(document.getElementById("stdedit"), {
     lineNumbers: true,
     mode: "python",
     indentUnit: 4,
     tabSize: 4,
+    matchBrackets: true,
     extraKeys: {
       "Ctrl-Space": "autocomplete",
       "Ctrl-Enter": () => call_script(),
@@ -84,10 +103,14 @@ try {
     }
   });
   editor.on("change", (cm, change) => {
+    clearErrorLine();
     if (change.origin === "setValue") return;
     if (!timer) timer = setTimeout(save_file, 500);
   });
 } catch (e) { console.error(e); }
+
+window.addEventListener("pagehide", () => { if (timer) save_file(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && timer) save_file(); });
 
 function editor_text() {
   return editor.getValue().replaceAll("\t", "    ").replaceAll("\u00A0", " ");
@@ -104,9 +127,14 @@ function echo_term(msg, ...opts) {
 }
 
 function write(data) {
-  console.log(data);
+  const s = String(data);
+  console.log(s);
+  if (g2dCanvas) {
+    const matches = [...s.matchAll(/File "<exec>", line (\d+)/g)];
+    if (matches.length) markErrorLine(parseInt(matches.at(-1)[1], 10));
+  }
   if (terminal) {
-    terminal.echo($.terminal.escape_formatting(String(data)));
+    terminal.echo($.terminal.escape_formatting(s));
   }
 }
 
@@ -629,6 +657,7 @@ async function save_file() {
 async function load_file(fn) {
   if (!fn) return;
   try {
+    clearErrorLine();
     await save_file();
     const res = await rpc("fs_open", { name: fn });
     if (res.kind === "dir") {
@@ -672,11 +701,13 @@ async function call_script() {
   }
   write(">>> ## run " + current_file + "\n");
 
+  clearErrorLine();
   running = true;
   update_run_stop();
   try {
     await rpc("repl_clear");
-    await rpc("run_script", { code: text, filename: current_file });
+    const res = await rpc("run_script", { code: text, filename: current_file });
+    if (res && res.errorLine) markErrorLine(res.errorLine);
   } catch (e) {
     if (e.message !== "Execution stopped") write("Error: " + e.message);
   } finally {

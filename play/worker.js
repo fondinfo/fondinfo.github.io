@@ -244,14 +244,13 @@ async function handleInit(args) {
         try {
           const r = await fetch(url);
           if (r.ok) {
-            const b64 = await r.text();
-            return Uint8Array.from(atob(b64), m => m.codePointAt(0));
+            return new Uint8Array(await r.arrayBuffer());
           }
         } catch {
           /* try next fallback */
         }
       }
-      throw new Error("Cannot download fondinfo.b64");
+      throw new Error("Cannot download fondinfo.zip");
     })(),
   ]);
 
@@ -270,6 +269,7 @@ async function handleInit(args) {
 
 function handleRunScript({ code }) {
   if (interruptBuf) interruptBuf[0] = 0;
+  let errorLine = null;
   try {
     pyodide.runPython(`
       name = None
@@ -287,13 +287,15 @@ function handleRunScript({ code }) {
     if (!(exit && ["", "0", "None"].includes((exit[1] || "").trim()))) {
       const i = msg.indexOf('File "<exec>"');
       if (i >= 0) msg = "Traceback (most recent call last):\n  " + msg.substring(i);
+      const matches = [...msg.matchAll(/File "<exec>", line (\d+)/g)];
+      if (matches.length) errorLine = parseInt(matches.at(-1)[1], 10);
       postOut("stdout", msg);
     }
   } finally {
     flushG2d();
     if (interruptBuf) interruptBuf[0] = 0;
   }
-  return { ok: true };
+  return { ok: true, errorLine };
 }
 
 async function handleReplPush({ command }) {

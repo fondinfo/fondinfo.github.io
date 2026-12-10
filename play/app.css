@@ -73,3 +73,7 @@ h1 a {
   font-size: 20px;
   resize: vertical;
 }
+
+.error-line {
+  background-color: rgba(255, 80, 80, 0.25);
+}
