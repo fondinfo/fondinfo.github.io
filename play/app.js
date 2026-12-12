@@ -116,6 +116,64 @@ if (typeof CodeMirror !== "undefined") {
   });
 }
 
+let calltipEl = null;
+let calltipTimer = null;
+let calltipSeq = 0;
+const CALLTIP_DELAY = 400;
+
+function hideCalltip() {
+  if (calltipTimer) { clearTimeout(calltipTimer); calltipTimer = null; }
+  calltipSeq++;
+  if (calltipEl) calltipEl.style.display = "none";
+}
+
+function showCalltip(text, left, top) {
+  if (!text) { hideCalltip(); return; }
+  if (!calltipEl) {
+    calltipEl = document.createElement("div");
+    calltipEl.id = "calltip";
+    document.body.appendChild(calltipEl);
+  }
+  calltipEl.textContent = text;
+  calltipEl.style.left = Math.max(8, Math.min(left, window.innerWidth - 260)) + "px";
+  calltipEl.style.top = top + "px";
+  calltipEl.style.display = "block";
+}
+
+function findOpenCall(textBefore) {
+  let depth = 0;
+  for (let i = textBefore.length - 1; i >= 0; i--) {
+    const ch = textBefore[i];
+    if (ch === ")") depth++;
+    else if (ch === "(") {
+      if (depth === 0) {
+        const m = textBefore.slice(0, i).match(/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s*$/);
+        return m ? m[1] : null;
+      }
+      depth--;
+    }
+  }
+  return null;
+}
+
+function scheduleCalltip(textBefore, getCoords) {
+  if (calltipTimer) { clearTimeout(calltipTimer); calltipTimer = null; }
+  const expr = findOpenCall(textBefore);
+  if (!expr || !ready || running) {
+    hideCalltip();
+    return;
+  }
+  const seq = ++calltipSeq;
+  calltipTimer = setTimeout(async () => {
+    try {
+      const tip = await rpc("calltip", { expr });
+      if (seq !== calltipSeq || !tip) return;
+      const coords = getCoords();
+      if (coords) showCalltip(tip, coords.left, coords.top);
+    } catch {}
+  }, CALLTIP_DELAY);
+}
+
 try {
   editor = CodeMirror(document.getElementById("stdedit"), {
     lineNumbers: true,
@@ -148,6 +206,16 @@ try {
     if (change.origin === "setValue") return;
     if (!timer) timer = setTimeout(save_file, 500);
   });
+  editor.on("cursorActivity", cm => {
+    const cur = cm.getCursor();
+    const before = cm.getLine(cur.line).slice(0, cur.ch);
+    scheduleCalltip(before, () => {
+      const pos = cm.cursorCoords(true, "page");
+      return { left: pos.left, top: pos.bottom + 4 };
+    });
+  });
+  editor.on("blur", hideCalltip);
+  editor.on("keydown", (cm, e) => { if (e.key === "Escape") hideCalltip(); });
 } catch (e) { console.error(e); }
 
 window.addEventListener("pagehide", () => { if (timer) save_file(); });
@@ -932,6 +1000,17 @@ function create_console(banner) {
   term.ready = Promise.resolve();
   terminal = term;
   window.term = term;
+
+  $("#stdterm").on("keyup", e => {
+    if (e.key === "Escape" || e.key === "Enter") { hideCalltip(); return; }
+    const before = term.before_cursor() || "";
+    scheduleCalltip(before, () => {
+      const curEl = document.querySelector("#stdterm .cmd-cursor");
+      if (!curEl) return null;
+      const r = curEl.getBoundingClientRect();
+      return { left: r.left + window.scrollX, top: r.bottom + window.scrollY + 4 };
+    });
+  }).on("focusout", hideCalltip);
 
   const searchParams = new URLSearchParams(window.location.search);
   if (searchParams.has("noblink")) {

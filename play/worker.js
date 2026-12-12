@@ -422,6 +422,53 @@ const handlers = {
     if (out.destroy) out.destroy();
     return arr;
   },
+  calltip: ({ expr }) => {
+    return runPy(
+      `
+      import __main__, builtins, importlib, inspect, sys
+      SAFE_MODS = {
+        "g2d", "math", "random", "os", "sys", "json", "csv", "re",
+        "itertools", "functools", "collections", "unittest", "time",
+        "datetime", "string", "statistics", "copy"
+      }
+      ns = __main__.__dict__
+      parts = [p for p in expr.split(".") if p]
+      obj = None
+      if parts:
+        first = parts[0]
+        if first in ns:
+          obj = ns[first]
+        elif hasattr(builtins, first):
+          obj = getattr(builtins, first)
+        elif first in sys.modules:
+          obj = sys.modules[first]
+        elif first in SAFE_MODS:
+          try:
+            obj = importlib.import_module(first)
+          except Exception:
+            obj = None
+        for p in parts[1:]:
+          if obj is None:
+            break
+          obj = getattr(obj, p, None)
+      tip = ""
+      if callable(obj):
+        try:
+          sig = str(inspect.signature(obj))
+          tip = f"{parts[-1]}{sig}"
+        except Exception:
+          tip = ""
+        doc = inspect.getdoc(obj) or ""
+        first_line = doc.splitlines()[0].strip() if doc else ""
+        if first_line and not first_line.startswith(parts[-1] + "("):
+          tip = f"{tip}\n{first_line}" if tip else first_line
+        elif first_line and not tip:
+          tip = first_line
+      tip
+      `,
+      { expr: String(expr || "") }
+    );
+  },
   repl_clear: () => {
     if (clear_console) clear_console();
   },
