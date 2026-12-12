@@ -29,9 +29,9 @@
     <img src="/images/dev/python-logo.svg" alt="">
     <a href="https://fondinfo.github.io/">Fondinfo Playground</a>
     <input type="button" id="run_button" value="▶️ RUN&nbsp;" onclick="call_script()" title="Run (Ctrl+Enter)" />
-    <input type="button" id="clear_button" value="⏹️ STOP" onclick="stop_execution()" style="display:none"/>
+    <input type="button" id="clear_button" value="⏹️ STOP" onclick="stop_execution()" style="display:none" title="Stop (Ctrl+C)" />
     <select id="file_list" aria-label="File" onfocus="update_file_list()" name="file_list" onchange="load_file(this.value)"></select>
-    <button type="button" onclick="new_file()" title="New file" aria-label="New file">➕</button>
+    <button type="button" onclick="new_file()" title="New file or folder/" aria-label="New file or folder/">➕</button>
     <button type="button" onclick="document.getElementById('file').click()" title="Upload file or project" aria-label="Upload file or project">⬆️</button>
     <input type="file" id="file" onchange="upload_file()" hidden>
     <button type="button" onclick="download_project()" title="Download project" aria-label="Download project">⬇️</button>
