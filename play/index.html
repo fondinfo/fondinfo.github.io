@@ -28,7 +28,7 @@
     <h1>
     <img src="/images/dev/python-logo.svg" alt="">
     <a href="https://fondinfo.github.io/">Fondinfo Playground</a>
-    <input type="button" id="run_button" value="▶️ RUN&nbsp;" onclick="call_script()" />
+    <input type="button" id="run_button" value="▶️ RUN&nbsp;" onclick="call_script()" title="Run (Ctrl+Enter)" />
     <input type="button" id="clear_button" value="⏹️ STOP" onclick="stop_execution()" style="display:none"/>
     <select id="file_list" aria-label="File" onfocus="update_file_list()" name="file_list" onchange="load_file(this.value)"></select>
     <button type="button" onclick="new_file()" title="New file" aria-label="New file">➕</button>
