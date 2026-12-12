@@ -87,6 +87,35 @@ function markErrorLine(lineNo) {
   }
 }
 
+if (typeof CodeMirror !== "undefined") {
+  CodeMirror.registerHelper("hint", "python", async function (cm) {
+    const cur = cm.getCursor();
+    const line = cm.getLine(cur.line).slice(0, cur.ch);
+    const m = line.match(/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*\.?)$/);
+    const expr = m ? m[1] : "";
+    const dotIdx = expr.lastIndexOf(".");
+    const prefix = dotIdx >= 0 ? expr.slice(dotIdx + 1) : expr;
+    const from = CodeMirror.Pos(cur.line, cur.ch - prefix.length);
+    const to = cur;
+
+    const candidates = new Set();
+    if (ready && !running) {
+      try {
+        const pyMatches = await rpc("editor_complete", { expr });
+        for (const item of pyMatches || []) candidates.add(item);
+      } catch {}
+    }
+    if (dotIdx < 0) {
+      const text = cm.getValue();
+      const words = text.match(/\b[A-Za-z_]\w*\b/g) || [];
+      for (const w of words) {
+        if (w !== prefix && w.startsWith(prefix)) candidates.add(w);
+      }
+    }
+    return { list: Array.from(candidates).sort(), from, to };
+  });
+}
+
 try {
   editor = CodeMirror(document.getElementById("stdedit"), {
     lineNumbers: true,

@@ -374,6 +374,54 @@ const handlers = {
   run_script: handleRunScript,
   repl_push: handleReplPush,
   repl_complete: ({ command }) => pyconsole.complete(command).toJs()[0],
+  editor_complete: ({ expr }) => {
+    const out = runPy(
+      `
+      import __main__, builtins, importlib, keyword, sys
+      pyconsole_ns = __main__.__dict__
+      SAFE_MODS = {
+        "g2d", "math", "random", "os", "sys", "json", "csv", "re",
+        "itertools", "functools", "collections", "unittest", "time",
+        "datetime", "string", "statistics", "copy"
+      }
+      res = set()
+      if "." in expr:
+        head, prefix = expr.rsplit(".", 1)
+        obj = None
+        parts = head.split(".")
+        if parts[0] in pyconsole_ns:
+          obj = pyconsole_ns[parts[0]]
+          for p in parts[1:]:
+            obj = getattr(obj, p, None)
+        elif len(parts) == 1 and parts[0] in sys.modules:
+          obj = sys.modules[parts[0]]
+        elif len(parts) == 1 and parts[0] in SAFE_MODS:
+          try:
+            obj = importlib.import_module(parts[0])
+          except Exception:
+            obj = None
+        if obj is not None:
+          for name in dir(obj):
+            if name.startswith(prefix) and (prefix.startswith("_") or not name.startswith("_")):
+              res.add(name)
+      else:
+        for name in keyword.kwlist:
+          if name.startswith(expr):
+            res.add(name)
+        for name in dir(builtins):
+          if name.startswith(expr) and (expr.startswith("_") or not name.startswith("_")):
+            res.add(name)
+        for name in pyconsole_ns:
+          if name.startswith(expr) and (expr.startswith("_") or not name.startswith("_")):
+            res.add(name)
+      sorted(res)
+      `,
+      { expr: String(expr || "") }
+    );
+    const arr = out.toJs ? out.toJs() : out;
+    if (out.destroy) out.destroy();
+    return arr;
+  },
   repl_clear: () => {
     if (clear_console) clear_console();
   },
