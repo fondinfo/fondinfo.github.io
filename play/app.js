@@ -214,6 +214,7 @@ try {
       return { left: pos.left, top: pos.bottom + 4 };
     });
   });
+  editor.on("focus", () => { if (terminal) terminal.focus(false); });
   editor.on("blur", hideCalltip);
   editor.on("keydown", (cm, e) => { if (e.key === "Escape") hideCalltip(); });
 } catch (e) { console.error(e); }
