@@ -461,7 +461,7 @@ const handlers = {
         doc = inspect.getdoc(obj) or ""
         first_line = doc.splitlines()[0].strip() if doc else ""
         if first_line and not first_line.startswith(parts[-1] + "("):
-          tip = f"{tip}\n{first_line}" if tip else first_line
+          tip = f"{tip}\\n{first_line}" if tip else first_line
         elif first_line and not tip:
           tip = first_line
       tip
