@@ -127,7 +127,19 @@ try {
       "Ctrl-Space": "autocomplete",
       "Ctrl-Enter": () => call_script(),
       "Cmd-Enter": () => call_script(),
-      "Tab": cm => cm.somethingSelected() ? cm.execCommand("indentMore") : cm.execCommand("insertSoftTab"),
+      "Tab": cm => {
+        if (cm.somethingSelected()) {
+          cm.execCommand("indentMore");
+          return;
+        }
+        const cur = cm.getCursor();
+        const before = cm.getLine(cur.line).slice(0, cur.ch);
+        if (/[A-Za-z_]\w*\.?$/.test(before)) {
+          cm.execCommand("autocomplete");
+        } else {
+          cm.execCommand("insertSoftTab");
+        }
+      },
       "Shift-Tab": "indentLess"
     }
   });
