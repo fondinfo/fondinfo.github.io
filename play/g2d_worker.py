@@ -11,8 +11,8 @@ import time
 import traceback
 from pyodide.ffi import to_js
 
-Point = tuple[float, float]
-Color = tuple[float, float, float] | tuple[float, float, float, float]
+type Point = tuple[float, float]
+type Color = tuple[float, float, float] | tuple[float, float, float, float]
 
 _size: Point | None = None
 _scale: float = 1
