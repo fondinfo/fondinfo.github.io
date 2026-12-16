@@ -1,5 +1,3 @@
-## [Home](/)
-
 ## [Errata corrige](https://fondinfo.github.io/soluzioni/errata.pdf)
 
 ## Soluzione di alcuni esercizi proposti 

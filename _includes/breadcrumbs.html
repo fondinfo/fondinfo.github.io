@@ -1,0 +1,32 @@
+{% assign clean_url = page.url | remove: '/index.html' %}
+{% assign raw_crumbs = clean_url | split: '/' %}
+{% assign non_empty_count = 0 %}
+{% for part in raw_crumbs %}
+  {% if part != '' %}
+    {% assign non_empty_count = non_empty_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+{% if non_empty_count > 0 %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ '/' | relative_url }}">🏠 Home</a>
+  {% assign crumb_path = '' %}
+  {% assign seen = 0 %}
+  {% for part in raw_crumbs %}
+    {% if part != '' %}
+      {% assign seen = seen | plus: 1 %}
+      {% assign crumb_path = crumb_path | append: '/' | append: part %}
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      {% if seen == non_empty_count %}
+        {% assign label = part | remove: '.html' | replace: '-', ' ' | replace: '_', ' ' %}
+        <span class="breadcrumb-current" aria-current="page">
+          {%- if page.breadcrumb -%}{{ page.breadcrumb }}{%- else -%}{{ label | capitalize }}{%- endif -%}
+        </span>
+      {% else %}
+        {% assign label = part | replace: '-', ' ' | replace: '_', ' ' %}
+        <a href="{{ crumb_path | append: '/' | relative_url }}">{{ label | capitalize }}</a>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</nav>
+{% endif %}

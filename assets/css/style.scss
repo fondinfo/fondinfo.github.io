@@ -1,0 +1,30 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+.breadcrumbs {
+  font-size: 0.9em;
+  color: #666;
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  margin: 0 6px;
+  color: #aaa;
+}
+
+.breadcrumb-current {
+  color: #555;
+  font-weight: 500;
+}
