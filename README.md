@@ -8,13 +8,13 @@
 
 ## Lezioni, esercizi e progetti
 
-- [Slide e lezioni](/slides)
+- **[📌 Slide e lezioni](/slides)**
 - [Soluzioni esercizi](soluzioni)
 - [Esempi di progetti](/slides/progetti.html)
 
 ## Strumenti online
 
-- [▶️ Playground nel browser](/play), con esempi
+- **[▶️ Playground nel browser](/play)**, con esempi
 - [⚡ Simulatore Pulce-16](/pulce)
 
 ## Codice ed esempi
