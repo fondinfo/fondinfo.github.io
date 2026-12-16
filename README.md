@@ -21,8 +21,8 @@
 
 - [g2d](g2d) — libreria grafica e documentazione
 - [Web](web) — client e server HTTP in Python, HTML e JSON
-- [Database](db) — SQL, SQLite, MySQL, MongoDB e client/server HTTP
-- [Analisi dei dati](analisi-dati) — NumPy, Pandas, grafici e machine learning
+- [Database](database) — SQL, SQLite, MySQL, MongoDB e client/server HTTP
+- [Analisi dei dati](dataanalysis) — NumPy, Pandas, grafici e machine learning
 - [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"} — repository GitHub (`fondc`)
 - [Repository Python](https://github.com/fondinfo/fondpy){:target="_blank"} — codice completo (`fondpy`)
 
