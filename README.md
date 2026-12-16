@@ -6,21 +6,27 @@
 - [🛒 Amazon](https://www.amazon.it/dp/8838613583){:target="_blank"}
 - [Errata corrige](https://fondinfo.github.io/soluzioni/errata.pdf)
 
-## Codice presente nel testo
+## Lezioni, esercizi e progetti
 
-- [▶️ Playground nel browser](https://fondinfo.github.io/play), con esempi
-- [⚡ Simulatore Pulce-16](https://fondinfo.github.io/pulce)
-- [g2d](g2d)
-- [Database](https://fondinfo.github.io/database){:target="_blank"}
-- [Web](web){:target="_blank"}
-- [Data analysis](https://fondinfo.github.io/dataanalysis){:target="_blank"}
-- [Esempi in C](https://fondinfo.github.io/fondc){:target="_blank"}
+- [Slide e lezioni](/slides)
 - [Soluzioni esercizi](soluzioni)
-- [Esempi di progetti](https://fondinfo.github.io/slides/progetti.html)
+- [Esempi di progetti](/slides/progetti.html)
+
+## Strumenti online
+
+- [▶️ Playground nel browser](/play), con esempi
+- [⚡ Simulatore Pulce-16](/pulce)
+
+## Codice ed esempi
+
+- [g2d](g2d) — libreria grafica e documentazione
+- [Web](web) — client e server HTTP in Python, HTML e JSON
+- [Database](db) — SQL, SQLite, MySQL, MongoDB e client/server HTTP
+- [Analisi dei dati](analisi-dati) — NumPy, Pandas, grafici e machine learning
+- [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"} — repository GitHub (`fondc`)
+- [Repository Python](https://github.com/fondinfo/fondpy){:target="_blank"} — codice completo (`fondpy`)
 
 ## Software
 
+- [Thonny](https://thonny.org/){:target="_blank"}
 - [Termux](termux)
-- [Thonny](https://thonny.org/)
-
-## [Slide e lezioni](/slides)
