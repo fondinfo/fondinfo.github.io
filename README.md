@@ -19,12 +19,12 @@
 
 ## Codice ed esempi
 
-- [g2d](g2d) — libreria grafica e documentazione
-- [Web](web) — client e server HTTP in Python, HTML e JSON
-- [Database](database) — SQL, SQLite, MySQL, MongoDB e client/server HTTP
-- [Analisi dei dati](dataanalysis) — NumPy, Pandas, grafici e machine learning
-- [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"} — repository GitHub (`fondc`)
-- [Repository Python](https://github.com/fondinfo/fondpy){:target="_blank"} — codice completo (`fondpy`)
+- [g2d](g2d)
+- [Web](web)
+- [Database](database)
+- [Analisi dei dati](dataanalysis)
+- [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"}
+- [Repository Python](https://github.com/fondinfo/fondpy){:target="_blank"}
 
 ## Software
 
