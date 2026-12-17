@@ -12,10 +12,12 @@
 - [Soluzioni esercizi](soluzioni)
 - [Esempi di progetti](/slides/progetti.html)
 
-## Strumenti online
+## Strumenti software
 
-- **[▶️ Playground nel browser](/play)**, con esempi
-- [⚡ Simulatore Pulce-16](/pulce)
+- **[▶️ Playground Python online](/play)**, con esempi
+- [⚡ Simulatore Pulce-16 online](/pulce)
+- [Thonny](https://thonny.org/){:target="_blank"} – Applicazione desktop
+- [Termux](termux) – Terminale su Android
 
 ## Codice ed esempi
 
@@ -24,9 +26,7 @@
 - [Database](database)
 - [Analisi dei dati](dataanalysis)
 - [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"}
-- [Repository Python](https://github.com/fondinfo/fondpy){:target="_blank"}
+- [Esempi in Python](https://github.com/fondinfo/fondpy){:target="_blank"}
 
 ## Software
 
-- [Thonny](https://thonny.org/){:target="_blank"}
-- [Termux](termux)
