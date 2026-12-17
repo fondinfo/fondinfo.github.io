@@ -16,7 +16,7 @@
 
 - **[▶️ Playground Python online](/play)**, con esempi
 - [⚡ Simulatore Pulce-16 online](/pulce)
-- [Thonny](https://thonny.org/){:target="_blank"} – Applicazione desktop
+- [Thonny](https://thonny.org/){:target="_blank"} – Ambiente di sviluppo desktop
 - [Termux](termux) – Terminale su Android
 
 ## Codice ed esempi
