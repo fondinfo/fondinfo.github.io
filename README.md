@@ -27,6 +27,3 @@
 - [Analisi dei dati](dataanalysis)
 - [Esempi in C](https://github.com/fondinfo/fondc){:target="_blank"}
 - [Esempi in Python](https://github.com/fondinfo/fondpy){:target="_blank"}
-
-## Software
-
