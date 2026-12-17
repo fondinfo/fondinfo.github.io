@@ -21,7 +21,7 @@
 
 ## Codice ed esempi
 
-- [g2d](g2d)
+- [Libreria g2d](g2d)
 - [Web](web)
 - [Database](database)
 - [Analisi dei dati](dataanalysis)
