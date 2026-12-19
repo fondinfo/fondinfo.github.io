@@ -18,3 +18,4 @@
 - [Capitolo 17 - Espressioni regolari](https://fondinfo.github.io/soluzioni/sol-cap-17.pdf)
 - [Capitolo 18 - Grammatiche, compilatori e linguaggi](https://fondinfo.github.io/soluzioni/sol-cap-18.pdf)
 - [Capitolo 19 - Modelli di calcolo](https://fondinfo.github.io/soluzioni/sol-cap-19.pdf)
+- [Capitolo 20 - Complessità computazionale](https://fondinfo.github.io/soluzioni/sol-cap-20.pdf)
