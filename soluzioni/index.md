@@ -14,6 +14,7 @@
 - [Capitolo 13 - Logica](https://fondinfo.github.io/soluzioni/sol-cap-13.pdf)
 - [Capitolo 14 - Rappresentazione dei dati](https://fondinfo.github.io/soluzioni/sol-cap-14.pdf)
 - [Capitolo 15 - Calcolatori elettronici](https://fondinfo.github.io/soluzioni/sol-cap-15.pdf)
+- [Capitolo 16 - Sistemi operativi](https://fondinfo.github.io/soluzioni/sol-cap-16.pdf)
 - [Capitolo 17 - Espressioni regolari](https://fondinfo.github.io/soluzioni/sol-cap-17.pdf)
 - [Capitolo 18 - Grammatiche, compilatori e linguaggi](https://fondinfo.github.io/soluzioni/sol-cap-18.pdf)
 - [Capitolo 19 - Modelli di calcolo](https://fondinfo.github.io/soluzioni/sol-cap-19.pdf)
