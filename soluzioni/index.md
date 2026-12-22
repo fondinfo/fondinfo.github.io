@@ -1,5 +1,6 @@
 ## Soluzione di alcuni esercizi proposti 
 
+- [Capitolo  1 - Dal problema all'algoritmo](https://fondinfo.github.io/soluzioni/sol-cap-01.pdf)
 - [Capitolo  2 - Programmare con Python](https://fondinfo.github.io/soluzioni/sol-cap-02.pdf)
 - [Capitolo  3 - Iterazioni](https://fondinfo.github.io/soluzioni/sol-cap-03.pdf)
 - [Capitolo  4 - Funzioni](https://fondinfo.github.io/soluzioni/sol-cap-04.pdf)
