@@ -4,12 +4,12 @@
 
 - [Catalogo McGraw-Hill](https://www.mheducation.it/introduzione-all-informatica-con-python-9788838613586-italy){:target="_blank"}
 - [🛒 Amazon](https://www.amazon.it/dp/8838613583){:target="_blank"}
-- [Errata corrige](https://fondinfo.github.io/soluzioni/errata.pdf)
+- [Errata corrige](https://fondinfo.github.io/extra/errata.pdf)
 
 ## Lezioni, esercizi e progetti
 
 - **[📌 Slide e lezioni](/slides)**
-- [Soluzioni esercizi](soluzioni)
+- [Capitoli online, complementi e soluzioni](extra)
 - [Esempi di progetti](/slides/progetti.html)
 
 ## Strumenti software

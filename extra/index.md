@@ -20,4 +20,18 @@
 - [Capitolo 18 - Grammatiche, compilatori e linguaggi *(complementi: pumping lemma e parser LL(1))*](https://fondinfo.github.io/extra/c18-extra.pdf)
 - [Capitolo 19 - Modelli di calcolo](https://fondinfo.github.io/extra/c19-extra.pdf)
 - [Capitolo 20 - Complessità computazionale](https://fondinfo.github.io/extra/c20-extra.pdf)
-- [Capitolo 27 - Backtracking e algoritmo Minimax](https://fondinfo.github.io/extra/c27-extra.pdf)
+- [Capitolo 27 - Backtracking e algoritmo Minimax *(soluzioni)*](https://fondinfo.github.io/extra/c27-extra.pdf)
+
+## Capitoli di approfondimento online
+
+### Software e sistemi
+- [Capitolo 21 - Sviluppo del software](https://fondinfo.github.io/extra/c21-sviluppo.pdf)
+- [Capitolo 22 - World Wide Web](https://fondinfo.github.io/extra/c22-web.pdf)
+- [Capitolo 23 - Basi di dati](https://fondinfo.github.io/extra/c23-database.pdf)
+- [Capitolo 24 - Introduzione al linguaggio C](https://fondinfo.github.io/extra/c24-linguaggioc.pdf)
+
+### Dati e intelligenza
+- [Capitolo 25 - Analisi dei dati in Python](https://fondinfo.github.io/extra/c25-analisidati.pdf)
+- [Capitolo 26 - Apprendimento automatico](https://fondinfo.github.io/extra/c26-apprendimento.pdf)
+- [Capitolo 27 - Backtracking e algoritmo Minimax](https://fondinfo.github.io/extra/c27-backtracking.pdf)
+- [Capitolo 28 - Intelligenza artificiale per finalità generali](https://fondinfo.github.io/extra/c28-intelligenza.pdf)
