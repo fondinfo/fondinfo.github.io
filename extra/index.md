@@ -33,7 +33,7 @@
 ### Dati e intelligenza
 - [Capitolo 25 - Analisi dei dati in Python](https://fondinfo.github.io/extra/c25-analisidati.pdf)
 - [Capitolo 26 - Apprendimento automatico](https://fondinfo.github.io/extra/c26-apprendimento.pdf)
-- [Capitolo 27 - Strategie algoritmiche](https://fondinfo.github.io/extra/c27-backtracking.pdf)
+- [Capitolo 27 - Strategie algoritmiche](https://fondinfo.github.io/extra/c27-strategie.pdf)
 - [Capitolo 28 - Intelligenza artificiale per finalità generali](https://fondinfo.github.io/extra/c28-intelligenza.pdf)
 
 ### Appendice online
