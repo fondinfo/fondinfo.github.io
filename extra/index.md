@@ -35,3 +35,6 @@
 - [Capitolo 26 - Apprendimento automatico](https://fondinfo.github.io/extra/c26-apprendimento.pdf)
 - [Capitolo 27 - Backtracking e algoritmo Minimax](https://fondinfo.github.io/extra/c27-backtracking.pdf)
 - [Capitolo 28 - Intelligenza artificiale per finalità generali](https://fondinfo.github.io/extra/c28-intelligenza.pdf)
+
+### Appendice online
+- [Appendice C - Simulazioni d'esame *(con soluzioni)*](https://fondinfo.github.io/extra/appendice-c-esami.pdf)
