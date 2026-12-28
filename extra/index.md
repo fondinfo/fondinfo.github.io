@@ -12,7 +12,7 @@
 - [Capitolo 10 - File](https://fondinfo.github.io/extra/c10-extra.pdf)
 - [Capitolo 11 - Ricorsione](https://fondinfo.github.io/extra/c11-extra.pdf)
 - [Capitolo 12 - Strutture ricorsive](https://fondinfo.github.io/extra/c12-extra.pdf)
-- [Capitolo 13 - Logica *(complementi: forme canoniche, mappe di Karnaugh e reti NAND/NOR)*](https://fondinfo.github.io/extra/c13-extra.pdf)
+- [Capitolo 13 - Logica *(complementi: algebra di Boole, forme canoniche, Karnaugh e reti NAND/NOR)*](https://fondinfo.github.io/extra/c13-extra.pdf)
 - [Capitolo 14 - Rappresentazione dei dati *(complementi: multimedia e compressione RLE/LZW)*](https://fondinfo.github.io/extra/c14-extra.pdf)
 - [Capitolo 15 - Calcolatori elettronici *(complementi: sommatore binario e flip-flop)*](https://fondinfo.github.io/extra/c15-extra.pdf)
 - [Capitolo 16 - Sistemi operativi](https://fondinfo.github.io/extra/c16-extra.pdf)
